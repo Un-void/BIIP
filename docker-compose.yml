@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  # ── Backend (FastAPI) ────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: biip-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - biip_db:/app/data
+      - ./configuration:/app/configuration:ro
+      - ./logs:/app/logs
+    environment:
+      - DATABASE_URL=sqlite:///./data/biip.db
+      - USE_MOCK_AI=${USE_MOCK_AI:-true}
+      - OCR_BACKEND=${OCR_BACKEND:-mock}
+      - FACE_BACKEND=${FACE_BACKEND:-mock}
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-change-in-production}
+      - ALLOWED_ORIGINS=http://localhost:5173,http://localhost:80
+      - APP_ENV=${APP_ENV:-development}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ── Frontend (React + Vite) ──────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: biip-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+
+volumes:
+  biip_db:
+    driver: local

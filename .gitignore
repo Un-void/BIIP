@@ -1,0 +1,79 @@
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.env
+*.env.local
+
+# Virtual envs
+venv/
+env/
+ENV/
+.venv/
+backend/venv/
+
+# ── Database ─────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Node / Frontend ──────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+*.local
+
+# ── Model cache (large binary files) ─────────────────────────
+model_cache/
+*.onnx
+*.pdmodel
+*.pdiparams
+*.nb
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+*.jsonl
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ───────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Secrets / Keys ───────────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Test artifacts ────────────────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml

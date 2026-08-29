@@ -1,0 +1,67 @@
+:root {
+  --color-primary-h: 240;
+  --color-primary-s: 100%;
+  --color-primary-l: 60%;
+  --color-secondary-h: 340;
+  --color-secondary-s: 90%;
+  --color-secondary-l: 55%;
+  --color-bg-h: 220;
+  --color-bg-s: 10%;
+  --color-bg-l: 10%;
+  --color-fg-h: 0;
+  --color-fg-s: 0%;
+  --color-fg-l: 95%;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+    background: hsl(var(--color-bg-h) var(--color-bg-s) var(--color-bg-l));
+    color: hsl(var(--color-fg-h) var(--color-fg-s) var(--color-fg-l));
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply font-medium py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+    background: hsl(var(--color-primary-h) var(--color-primary-s) var(--color-primary-l));
+    color: hsl(var(--color-fg-h) var(--color-fg-s) var(--color-fg-l));
+    &:hover {
+      background: hsl(calc(var(--color-primary-h) + 10) var(--color-primary-s) var(--color-primary-l));
+    }
+  }
+  .btn-secondary {
+    @apply font-medium py-2 px-4 rounded-lg transition-colors border focus:outline-none focus:ring-2 focus:ring-offset-2;
+    background: hsl(var(--color-bg-h) var(--color-bg-s) var(--color-bg-l));
+    border-color: hsl(calc(var(--color-bg-h) + 20) var(--color-bg-s) var(--color-bg-l));
+    color: hsl(var(--color-fg-h) var(--color-fg-s) var(--color-fg-l));
+    &:hover {
+      background: hsl(calc(var(--color-bg-h) + 5) var(--color-bg-s) var(--color-bg-l));
+    }
+  }
+  .card {
+    @apply rounded-xl shadow-lg overflow-hidden;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .input-field {
+    @apply rounded-lg px-4 py-2 w-full;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: hsl(var(--color-fg-h) var(--color-fg-s) var(--color-fg-l));
+    &:focus {
+      border-color: hsl(var(--color-primary-h) var(--color-primary-s) var(--color-primary-l));
+    }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }

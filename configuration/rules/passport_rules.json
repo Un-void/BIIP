@@ -1,0 +1,26 @@
+[
+  {
+    "field": "surname",
+    "type": "required"
+  },
+  {
+    "field": "date_of_birth",
+    "type": "required"
+  },
+  {
+    "field": "date_of_expiry",
+    "type": "not_expired"
+  },
+  {
+    "field": "passport_number",
+    "type": "required"
+  },
+  {
+    "field": "surname",
+    "type": "mrz_match"
+  },
+  {
+    "field": "date_of_birth",
+    "type": "mrz_match"
+  }
+]
